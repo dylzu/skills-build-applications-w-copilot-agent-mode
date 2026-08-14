@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollectionResponse } from './apiClient';
+import { normalizeCollectionResponse } from './apiClient';
+
+const usersApiUrl = import.meta.env.VITE_CODESPACE_NAME
+  ? `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/users/`
+  : 'http://localhost:8000/api/users/';
 
 function Users() {
   const [state, setState] = useState({ loading: true, error: '', data: [] });
@@ -8,7 +12,7 @@ function Users() {
   useEffect(() => {
     async function loadUsers() {
       try {
-        const response = await fetch(buildApiUrl('users'));
+        const response = await fetch(usersApiUrl);
         if (!response.ok) {
           throw new Error(`Request failed: ${response.status}`);
         }

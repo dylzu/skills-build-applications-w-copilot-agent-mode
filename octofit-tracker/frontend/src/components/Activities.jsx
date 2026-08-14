@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollectionResponse } from './apiClient';
+import { normalizeCollectionResponse } from './apiClient';
+
+const activitiesApiUrl = import.meta.env.VITE_CODESPACE_NAME
+  ? `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/activities/`
+  : 'http://localhost:8000/api/activities/';
 
 function Activities() {
   const [state, setState] = useState({ loading: true, error: '', data: [] });
@@ -7,7 +11,7 @@ function Activities() {
   useEffect(() => {
     async function loadActivities() {
       try {
-        const response = await fetch(buildApiUrl('activities'));
+        const response = await fetch(activitiesApiUrl);
         if (!response.ok) {
           throw new Error(`Request failed: ${response.status}`);
         }

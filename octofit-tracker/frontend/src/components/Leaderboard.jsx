@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollectionResponse } from './apiClient';
+import { normalizeCollectionResponse } from './apiClient';
+
+const leaderboardApiUrl = import.meta.env.VITE_CODESPACE_NAME
+  ? `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/leaderboard/`
+  : 'http://localhost:8000/api/leaderboard/';
 
 function Leaderboard() {
   const [state, setState] = useState({ loading: true, error: '', data: [] });
@@ -7,7 +11,7 @@ function Leaderboard() {
   useEffect(() => {
     async function loadLeaderboard() {
       try {
-        const response = await fetch(buildApiUrl('leaderboard'));
+        const response = await fetch(leaderboardApiUrl);
         if (!response.ok) {
           throw new Error(`Request failed: ${response.status}`);
         }

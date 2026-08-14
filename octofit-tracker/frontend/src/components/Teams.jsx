@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollectionResponse } from './apiClient';
+import { normalizeCollectionResponse } from './apiClient';
+
+const teamsApiUrl = import.meta.env.VITE_CODESPACE_NAME
+  ? `https://${import.meta.env.VITE_CODESPACE_NAME}-8000.app.github.dev/api/teams/`
+  : 'http://localhost:8000/api/teams/';
 
 function Teams() {
   const [state, setState] = useState({ loading: true, error: '', data: [] });
@@ -7,7 +11,7 @@ function Teams() {
   useEffect(() => {
     async function loadTeams() {
       try {
-        const response = await fetch(buildApiUrl('teams'));
+        const response = await fetch(teamsApiUrl);
         if (!response.ok) {
           throw new Error(`Request failed: ${response.status}`);
         }
